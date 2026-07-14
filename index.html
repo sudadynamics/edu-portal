@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eğitim Kurumu Yönetim ve Takip Portalı</title>
+  <meta name="description" content="Özel okullar, kurs merkezleri ve dershaneler için geliştirilmiş, müdür, öğretmen ve veli entegrasyonlu premium yönetim paneli.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= PORTAL LANDING (Giriş & Kurum/Rol Seçimi) ================= -->
+  <div id="landing-screen" class="portal-landing">
+    <div class="landing-card">
+      <div class="landing-logo">
+        <!-- SVG School/Cap Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.89 12.55L12 15.88l6.11-3.33c.59-.32 1.89-.96 1.89-.96v2.79c0 .76-.43 1.43-1.11 1.76l-5.89 2.87c-.63.31-1.37.31-2 0l-5.89-2.87C4.43 15.8 4 15.13 4 14.37v-2.79s1.3.64 1.89.97z"/>
+        </svg>
+      </div>
+      
+      <!-- STEP 1: Kurum Seçimi -->
+      <div id="step-institution">
+        <h1 class="landing-title">Eğitim Portalı</h1>
+        <p class="landing-subtitle">Lütfen işlem yapmak istediğiniz eğitim kurumunu seçiniz</p>
+        
+        <div id="institution-list" class="inst-grid">
+          <!-- Dinamik Kurum Kartları Buraya Gelecek -->
+        </div>
+      </div>
+
+      <!-- STEP 2: Rol Seçimi -->
+      <div id="step-role" style="display: none;">
+        <button class="btn-back" onclick="goToStep('institution')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Kurum Seçimine Dön
+        </button>
+        <h1 class="landing-title" id="selected-inst-title">Eğitim Kurumu</h1>
+        <p class="landing-subtitle">Sisteme giriş yapacağınız rolü seçiniz</p>
+        
+        <div class="role-grid">
+          <!-- Müdür Rolü -->
+          <div class="role-item" onclick="selectRole('manager')">
+            <div class="role-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path><path d="M12 11v6"></path><path d="M9 14h6"></path></svg>
+            </div>
+            <div class="role-title">Müdür</div>
+            <div class="role-desc">İzleme, Kontrol, Raporlar ve Yönetim Paneli</div>
+          </div>
+          
+          <!-- Öğretmen Rolü -->
+          <div class="role-item" onclick="selectRole('teacher')">
+            <div class="role-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <div class="role-title">Öğretmen</div>
+            <div class="role-desc">Yoklama, Ödev Paylaşımı ve Sınav Sonuç Girişi</div>
+          </div>
+
+          <!-- Veli Rolü -->
+          <div class="role-item" onclick="selectRole('parent')">
+            <div class="role-icon-box">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <div class="role-title">Veli</div>
+            <div class="role-desc">Devamsızlık, Ödevler, Notlar ve Ödeme Paneli</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Giriş Bilgileri -->
+      <div id="step-login" style="display: none;">
+        <button class="btn-back" onclick="goToStep('role')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Rol Seçimine Dön
+        </button>
+        <h1 class="landing-title" id="login-title">Giriş Yap</h1>
+        <p class="landing-subtitle" id="login-subtitle">Lütfen bilgilerinizi giriniz</p>
+
+        <div class="login-form-container">
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label class="form-label">Kullanıcı Adı</label>
+              <input type="text" id="login-username" class="form-control" placeholder="Kullanıcı adını yazın" required autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Şifre</label>
+              <input type="password" id="login-password" class="form-control" placeholder="••••••" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-primary">Giriş Yap</button>
+          </form>
+        </div>
+
+        <!-- Hızlı Test Demo Helper -->
+        <div class="demo-helper">
+          <h4>Hızlı Demo Girişi</h4>
+          <div id="demo-buttons" class="demo-buttons">
+            <!-- Dinamik Demo Butonları -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================= DASHBOARD CORE LAYOUT ================= -->
+  <div id="app-screen" class="app-container" style="display: none;">
+    
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="brand-name">EduPortal</span>
+      </div>
+
+      <div class="sidebar-user">
+        <img id="sidebar-user-avatar" src="" alt="Profil">
+        <div class="user-info">
+          <div class="user-name" id="sidebar-user-name">Giriş Yapan</div>
+          <div class="user-role" id="sidebar-user-role">Rol</div>
+        </div>
+      </div>
+
+      <!-- Navigation Links (Dinamik) -->
+      <ul class="sidebar-menu" id="sidebar-menu-list">
+        <!-- JS ile rol yetkilerine göre eklenecek -->
+      </ul>
+
+      <div class="sidebar-footer">
+        <!-- Tema Seçici -->
+        <div class="theme-switch-wrapper" style="margin-bottom: 1rem; justify-content: space-between;">
+          <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Karanlık Tema</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="theme-checkbox" onchange="toggleTheme(this)">
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <button class="btn-logout" onclick="handleLogout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span>Çıkış Yap</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-title-box">
+          <div class="inst-logo-indicator" id="inst-indicator"></div>
+          <h2 class="header-title" id="current-page-title">Yönetim Paneli</h2>
+        </div>
+        
+        <div class="header-actions">
+          <!-- Mesajlar Butonu -->
+          <button class="btn-icon" id="btn-header-messages" onclick="switchView('messages')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div class="badge-dot" id="message-badge" style="display:none;"></div>
+          </button>
+          
+          <!-- Bildirimler Butonu -->
+          <button class="btn-icon" id="btn-header-notifications" onclick="showNotificationsDropdown()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div class="badge-dot" id="notif-badge"></div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Panel Views Containers (Tüm sayfalar JS ile bu alanda render edilecektir) -->
+      <div class="panel-content" id="panel-viewport">
+        <!-- Rendered dynamically -->
+      </div>
+    </main>
+
+  </div>
+
+
+  <!-- ================= MODAL WINDOWS SYSTEM ================= -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-window" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modal-title">Başlık</h3>
+        <button class="btn-icon" onclick="closeModal(null)" style="border:none; width:28px; height:28px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dinamik form veya içerik -->
+      </div>
+      <div class="modal-footer" id="modal-footer">
+        <!-- Dinamik butonlar -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div class="toast-container" id="toast-container">
+    <!-- Bildirimler burada anlık belirecektir -->
+  </div>
+
+
+  <!-- JavaScript Dosyaları -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
